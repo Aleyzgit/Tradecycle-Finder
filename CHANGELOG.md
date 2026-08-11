@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- Changed all visible TradeCycle Finder interface text and mod metadata to English.
+- Added maximum-level base emerald-price ranges directly to the enchantment list.
+- Added the exact base price range for the currently selected enchantment level.
+- Added Treasure-enchantment price doubling and the vanilla 64-emerald cap to the price guide.
+- Clarified that displayed ranges are natural base prices before discounts, demand changes, or server modifications.
+
 ## 1.3.0
 
 - Added searchable selection for all librarian book enchantments available in each supported Minecraft version.

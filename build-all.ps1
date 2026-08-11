@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $projectRoot = $PSScriptRoot
 $outputDirectory = Join-Path $projectRoot 'dist'
+$modVersion = (Select-String -Path (Join-Path $projectRoot 'gradle.properties') -Pattern '^mod_version=(.+)$').Matches[0].Groups[1].Value
 New-Item -ItemType Directory -Force $outputDirectory | Out-Null
 
 $targets = @(
@@ -35,7 +36,7 @@ foreach ($target in $targets) {
         throw "Build failed for Minecraft $($target.Minecraft)"
     }
 
-    $jarName = "tradecycle-finder-1.3.0-mc$($target.Minecraft).jar"
+    $jarName = "tradecycle-finder-$modVersion-mc$($target.Minecraft).jar"
     Copy-Item (Join-Path $projectRoot "build\libs\$jarName") (Join-Path $outputDirectory $jarName) -Force
 }
 
@@ -45,14 +46,14 @@ $targets26 = @(
         Api = '0.145.1+26.1'
         Line = 'mc26_1'
         Constraint = '>=26.1 <26.2'
-        Output = 'tradecycle-finder-1.3.0-mc26.1.x.jar'
+        Output = "tradecycle-finder-$modVersion-mc26.1.x.jar"
     },
     @{
         Minecraft = '26.2'
         Api = '0.157.0+26.2'
         Line = 'mc26_2'
         Constraint = '~26.2'
-        Output = 'tradecycle-finder-1.3.0-mc26.2.jar'
+        Output = "tradecycle-finder-$modVersion-mc26.2.jar"
     }
 )
 
@@ -73,9 +74,13 @@ foreach ($target in $targets26) {
         throw "Build failed for Minecraft $($target.Minecraft)"
     }
 
-    $builtJar = Join-Path $projectRoot "mc26\build\libs\tradecycle-finder-1.3.0-mc$($target.Minecraft).jar"
+    $builtJar = Join-Path $projectRoot "mc26\build\libs\tradecycle-finder-$modVersion-mc$($target.Minecraft).jar"
     Copy-Item $builtJar (Join-Path $outputDirectory $target.Output) -Force
 }
+
+$bundle = Join-Path $outputDirectory "tradecycle-finder-$modVersion-all-client-versions.zip"
+Get-ChildItem -LiteralPath $outputDirectory -Filter "tradecycle-finder-$modVersion-mc*.jar" |
+        Compress-Archive -DestinationPath $bundle -Force
 
 Write-Host "All client builds completed: $outputDirectory"
 

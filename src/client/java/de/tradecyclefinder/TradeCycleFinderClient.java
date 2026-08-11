@@ -117,7 +117,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
             if (client.screen instanceof MerchantScreen) {
                 continue;
             }
-            message(client, "Öffne zuerst den Handel eines Librarians.");
+            message(client, "Open a librarian's trading screen first.");
         }
 
         if (!running) {
@@ -125,7 +125,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         }
 
         if (!(client.screen instanceof MerchantScreen merchantScreen)) {
-            stop(client, "Suche gestoppt: Handelsfenster geschlossen.");
+            stop(client, "Search stopped: trading screen closed.");
             return;
         }
 
@@ -136,8 +136,8 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
             if (client.player != null) {
                 client.player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0F, 1.15F);
             }
-            message(client, "Gefunden: " + selectedName() + " " + targetLevel
-                    + " nach " + attempts + " Durchläufen.");
+            message(client, "Found: " + selectedName() + " " + targetLevel
+                    + " after " + attempts + " cycles.");
             return;
         }
 
@@ -151,7 +151,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         }
 
         if (client.gameMode == null || client.player == null || menu.slots.size() <= 3) {
-            stop(client, "Suche gestoppt: Handelsinventar nicht verfügbar.");
+            stop(client, "Search stopped: trading inventory unavailable.");
             return;
         }
 
@@ -160,7 +160,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         waitingForOffers = true;
         attempts++;
 
-        // TradeCycle interpretiert SWAP_OFFHAND über einem Spieler-Inventarslot als neuen Durchlauf.
+        // TradeCycle interprets SWAP_OFFHAND on a player inventory slot as a new cycle.
         client.gameMode.handleInventoryMouseClick(
                 menu.containerId, 3, 40, ClickType.SWAP, client.player
         );
@@ -177,7 +177,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
             running = false;
             Minecraft client = Minecraft.getInstance();
             while (configKey.consumeClick()) {
-                // Verhindert, dass derselbe F8-Druck im nächsten Client-Tick erneut verarbeitet wird.
+                // Prevents the same config-key press from being handled again on the next client tick.
             }
             if (client.level != null && client.player != null
                     && client.player.containerMenu == screen.getMenu()) {
@@ -189,7 +189,7 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         if (toggleKey.matches(event)) {
             lastScreenKeyNanos = now;
             while (toggleKey.consumeClick()) {
-                // Der Merchant-Screen-Hook ist für diesen Tastendruck allein zuständig.
+                // The merchant-screen hook exclusively handles this key press.
             }
             toggle(screen);
             return true;
@@ -201,12 +201,12 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
     public static void toggle(MerchantScreen screen) {
         Minecraft client = Minecraft.getInstance();
         if (running) {
-            stop(client, "Suche manuell gestoppt.");
+            stop(client, "Search stopped manually.");
             return;
         }
 
         if (!isLibrarian(screen)) {
-            message(client, "TradeCycle Finder funktioniert nur bei Librarians.");
+            message(client, "TradeCycle Finder only works with librarians.");
             return;
         }
 
@@ -214,8 +214,8 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         waitingForOffers = false;
         attempts = 0;
         lastFingerprint = "";
-        message(client, "Suche gestartet: " + selectedName() + " " + targetLevel
-                + " (R zum Stoppen)");
+        message(client, "Search started: " + selectedName() + " " + targetLevel
+                + " (use the toggle key to stop)");
     }
 
     private static boolean isLibrarian(MerchantScreen screen) {

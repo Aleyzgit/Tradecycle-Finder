@@ -9,6 +9,8 @@ TradeCycle Finder is an unofficial client-side Fabric companion for the server-s
 - Search and select any librarian book enchantment available in your Minecraft version.
 - Choose the required enchantment level.
 - Filter the emerald price by **Any**, **Equal to (`=`)**, **Less than (`<`)**, or **Greater than (`>`)**.
+- See the vanilla minimum and maximum emerald price for every enchantment at its maximum level.
+- See the exact vanilla price range for the enchantment level currently selected.
 - Configure the settings-screen and start/stop keybinds in Minecraft's Controls menu.
 - Stop automatically and play a notification sound when a matching trade is found.
 - Start or stop the search at any time with a keybind.
@@ -42,6 +44,19 @@ TradeCycle Finder controls the existing TradeCycle interaction. It cannot reroll
 3. Search for and select an enchantment, choose its level, and optionally set an emerald-price rule.
 4. Start the search with the configured toggle key (default: `R`).
 5. Keep the librarian in range. The mod stops automatically when a matching offer appears; press the toggle key again to stop early.
+
+## Emerald price guide
+
+The selection list shows each enchantment's maximum-level base price range. After selecting a level, the exact range for that level appears above the price filter.
+
+Examples:
+
+- Mending I: **10-38 emeralds**
+- Unbreaking III: **11-45 emeralds**
+- Protection IV: **14-58 emeralds**
+- Efficiency V: **17-64 emeralds**
+
+Vanilla chooses a normal book price from `2 + 3 x level` through `6 + 13 x level`. Treasure enchantments such as Mending and Frost Walker cost twice that amount, and the final cost is capped at 64 emeralds. These are natural base ranges; discounts, demand, server plugins, datapacks, or experimental trade rebalance settings can change the price shown in an actual trade.
 
 ## Supported Minecraft versions
 

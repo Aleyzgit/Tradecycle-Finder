@@ -3,7 +3,7 @@
 	"id": "tradecycle_finder",
 	"version": "${version}",
 	"name": "TradeCycle Finder",
-	"description": "Findet automatisch den gewählten Librarian-Buchhandel über das serverseitige TradeCycle-Plugin.",
+	"description": "Automatically finds the selected librarian book trade using the server-side TradeCycle plugin.",
 	"authors": [
 		"Codex"
 	],
