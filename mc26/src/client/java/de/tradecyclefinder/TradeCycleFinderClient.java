@@ -130,13 +130,14 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         }
 
         MerchantMenu menu = merchantScreen.getMenu();
-        if (containsTarget(menu)) {
+        TradeSearchSettings.Criterion match = findMatchingTarget(menu);
+        if (match != null) {
             running = false;
             waitingForOffers = false;
             if (client.player != null) {
                 client.player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0F, 1.15F);
             }
-            message(client, "Found: " + selectedName() + " " + targetLevel
+            message(client, "Found: " + criterionDescription(match)
                     + " after " + attempts + " cycles.");
             return;
         }
@@ -225,23 +226,33 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         return title.contains(translated) || title.contains("librarian") || title.contains("bibliothekar");
     }
 
-    private static boolean containsTarget(MerchantMenu menu) {
-        Identifier targetId = Identifier.withDefaultNamespace(selectedTarget().id());
+    private static TradeSearchSettings.Criterion findMatchingTarget(MerchantMenu menu) {
+        for (TradeSearchSettings.Criterion criterion : TradeSearchSettings.criteria()) {
+            var targetId = Identifier.withDefaultNamespace(criterion.enchantmentId());
+            for (MerchantOffer offer : menu.getOffers()) {
+                ItemStack result = offer.getResult();
+                ItemEnchantments enchantments = result.getOrDefault(
+                        DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY
+                );
+                int emeralds = offer.getCostA().getCount();
 
-        for (MerchantOffer offer : menu.getOffers()) {
-            ItemStack result = offer.getResult();
-            ItemEnchantments enchantments = result.getOrDefault(
-                    DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY
-            );
-
-            for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
-                if (entry.getKey().is(targetId) && entry.getIntValue() == targetLevel) {
-                    return true;
+                for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
+                    if (entry.getKey().is(targetId)
+                            && criterion.matches(criterion.enchantmentId(), entry.getIntValue(), emeralds)) {
+                        return criterion;
+                    }
                 }
             }
         }
+        return null;
+    }
 
-        return false;
+    private static String criterionDescription(TradeSearchSettings.Criterion criterion) {
+        Target target = TARGETS.stream()
+                .filter(value -> value.id().equals(criterion.enchantmentId()))
+                .findFirst().orElse(new Target(criterion.enchantmentId(), criterion.level()));
+        return target.displayName().getString() + " " + TradePriceGuide.romanLevel(criterion.level())
+                + " (" + criterion.minimumEmeralds() + "-" + criterion.maximumEmeralds() + " emeralds)";
     }
 
     private static String fingerprint(MerchantMenu menu) {

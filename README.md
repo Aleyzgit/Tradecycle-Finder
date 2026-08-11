@@ -8,7 +8,9 @@ TradeCycle Finder is an unofficial client-side Fabric companion for the server-s
 
 - Search and select any librarian book enchantment available in your Minecraft version.
 - Choose the required enchantment level.
-- Filter the emerald price by **Any**, **Equal to (`=`)**, **Less than (`<`)**, or **Greater than (`>`)**.
+- Save multiple enchanted-book targets and stop when any one of them appears.
+- Give every saved target its own inclusive emerald range, such as **10 to 20**.
+- Select whether the server/world uses villager rules from **up to 26.1** or **26.2+**.
 - See the vanilla minimum and maximum emerald price for every enchantment at its maximum level.
 - See the exact vanilla price range for the enchantment level currently selected.
 - Configure the settings-screen and start/stop keybinds in Minecraft's Controls menu.
@@ -41,13 +43,14 @@ TradeCycle Finder controls the existing TradeCycle interaction. It cannot reroll
 
 1. Look at an eligible librarian.
 2. Open the TradeCycle Finder settings screen (default: `F8`).
-3. Search for and select an enchantment, choose its level, and optionally set an emerald-price rule.
-4. Start the search with the configured toggle key (default: `R`).
-5. Keep the librarian in range. The mod stops automatically when a matching offer appears; press the toggle key again to stop early.
+3. Select an enchantment and level, enter the minimum and maximum emerald price, then click **Add / update**.
+4. Repeat for every acceptable trade and select the server/world's villager-rules version.
+5. Start the search with the configured toggle key (default: `R`).
+6. Keep the librarian in range. The mod stops automatically when any saved target appears; press the toggle key again to stop early.
 
 ## Emerald price guide
 
-The selection list shows each enchantment's maximum-level base price range. After selecting a level, the exact range for that level appears above the price filter.
+The selection list shows each enchantment's maximum-level base price range. Each saved target must have an inclusive minimum and maximum: a range of `10` to `20` accepts both 10 and 20 emeralds.
 
 Examples:
 
@@ -57,6 +60,8 @@ Examples:
 - Efficiency V: **17-64 emeralds**
 
 Vanilla chooses a normal book price from `2 + 3 x level` through `6 + 13 x level`. Treasure enchantments such as Mending and Frost Walker cost twice that amount, and the final cost is capped at 64 emeralds. These are natural base ranges; discounts, demand, server plugins, datapacks, or experimental trade rebalance settings can change the price shown in an actual trade.
+
+Minecraft 26.2 moved villager trades to data-driven definitions. The vanilla enchanted-book price formula remains the same, but TradeCycle Finder lets you select the world/server rule generation independently from the client build.
 
 ## Supported Minecraft versions
 

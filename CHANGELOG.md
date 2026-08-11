@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+
+- Added an editable list of multiple enchanted-book targets.
+- The search now stops when any saved target matches its enchantment, level, and price range.
+- Replaced Any, exact, less-than, and greater-than price modes with an inclusive minimum-to-maximum emerald range.
+- Added selectable villager/world rules for versions up to 26.1 or 26.2 and newer.
+- Added clear saved-target indicators plus Add/update, Remove, and Clear targets controls.
+- Kept the vanilla base-price guide and made target-list buttons responsive to narrower GUI sizes.
+
 ## 1.4.0
 
 - Changed all visible TradeCycle Finder interface text and mod metadata to English.

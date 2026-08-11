@@ -8,7 +8,9 @@ TradeCycle Finder is an unofficial client-side Fabric companion for the server-s
 
 - Select any librarian book enchantment available in the installed Minecraft version
 - Choose the exact enchantment level
-- Filter emerald cost using **Any**, **Equal to (`=`)**, **Less than (`<`)**, or **Greater than (`>`)**
+- Save multiple acceptable book targets and stop when any one matches
+- Set a separate inclusive minimum-to-maximum emerald range for every target
+- Select villager/world rules for versions up to 26.1 or for 26.2 and newer
 - See vanilla minimum and maximum emerald prices in the enchantment list and for the selected level
 - Search enchantments by name in a simple configuration screen
 - Configure both keybinds in Minecraft's standard Controls menu
@@ -29,15 +31,16 @@ The server must run [TradeCycle](https://modrinth.com/plugin/tradecycle) with it
 
 1. Look at an eligible librarian.
 2. Open the settings screen (default: `F8`).
-3. Select the enchantment, level, and optional emerald-price rule.
-4. Start the search (default: `R`).
-5. Wait while offers are cycled. The search stops automatically as soon as the requested trade appears.
+3. Select an enchantment and level, enter an emerald range, and click **Add / update**.
+4. Repeat for every trade you would accept and select the world's villager-rules version.
+5. Start the search (default: `R`).
+6. Wait while offers are cycled. The search stops automatically as soon as any saved target appears.
 
 Both default keys can be changed under **Options > Controls > Key Binds**.
 
 ## Emerald price guide
 
-The list shows each enchantment's maximum-level base range, while the selected-level line updates as you change levels. For example, Mending I is 10-38 emeralds, Unbreaking III is 11-45, and Protection IV is 14-58. These are vanilla base prices before discounts, demand changes, datapacks, or server-side modifications.
+The list shows each enchantment's maximum-level base range. Every saved target uses an inclusive range: `10` to `20` accepts both endpoints. For example, Mending I naturally costs 10-38 emeralds, Unbreaking III costs 11-45, and Protection IV costs 14-58. These are vanilla base prices before discounts, demand changes, datapacks, or server-side modifications.
 
 ## Compatibility
 

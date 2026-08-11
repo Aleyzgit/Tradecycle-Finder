@@ -132,14 +132,15 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         }
 
         MerchantMenu menu = merchantScreen.getMenu();
-        if (containsTarget(menu)) {
+        TradeSearchSettings.Criterion match = findMatchingTarget(menu);
+        if (match != null) {
             running = false;
             waitingForOffers = false;
             if (client.player != null) {
                 client.player.playSound(SoundEvents.PLAYER_LEVELUP, 1.0F, 1.15F);
             }
-            message(client, "Found: " + selectedName() + " " + targetLevel
-                    + priceDescription() + " after " + attempts + " cycles.");
+            message(client, "Found: " + criterionDescription(match)
+                    + " after " + attempts + " cycles.");
             return;
         }
 
@@ -216,8 +217,13 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         waitingForOffers = false;
         attempts = 0;
         lastFingerprint = "";
-        message(client, "Search started: " + selectedName() + " " + targetLevel
-                + priceDescription() + " (use the toggle key to stop)");
+        if (TradeSearchSettings.criteria().isEmpty()) {
+            running = false;
+            message(client, "Add at least one target in the settings first.");
+            return;
+        }
+        message(client, "Search started for " + TradeSearchSettings.criteria().size()
+                + " target(s) (use the toggle key to stop)");
     }
 
     private static boolean isLibrarian(MerchantScreen screen) {
@@ -227,25 +233,33 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
         return title.contains(translated) || title.contains("librarian") || title.contains("bibliothekar");
     }
 
-    private static boolean containsTarget(MerchantMenu menu) {
-        ResourceLocation targetId = ResourceLocation.withDefaultNamespace(selectedTarget().id());
+    private static TradeSearchSettings.Criterion findMatchingTarget(MerchantMenu menu) {
+        for (TradeSearchSettings.Criterion criterion : TradeSearchSettings.criteria()) {
+            var targetId = ResourceLocation.withDefaultNamespace(criterion.enchantmentId());
+            for (MerchantOffer offer : menu.getOffers()) {
+                ItemStack result = offer.getResult();
+                ItemEnchantments enchantments = result.getOrDefault(
+                        DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY
+                );
+                int emeralds = offer.getCostA().getCount();
 
-        for (MerchantOffer offer : menu.getOffers()) {
-            ItemStack result = offer.getResult();
-            ItemEnchantments enchantments = result.getOrDefault(
-                    DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY
-            );
-
-            for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
-                if (entry.getKey().is(targetId)
-                        && entry.getIntValue() == targetLevel
-                        && matchesEmeraldPrice(offer)) {
-                    return true;
+                for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
+                    if (entry.getKey().is(targetId)
+                            && criterion.matches(criterion.enchantmentId(), entry.getIntValue(), emeralds)) {
+                        return criterion;
+                    }
                 }
             }
         }
+        return null;
+    }
 
-        return false;
+    private static String criterionDescription(TradeSearchSettings.Criterion criterion) {
+        Target target = TARGETS.stream()
+                .filter(value -> value.id().equals(criterion.enchantmentId()))
+                .findFirst().orElse(new Target(criterion.enchantmentId(), criterion.level()));
+        return target.displayName().getString() + " " + TradePriceGuide.romanLevel(criterion.level())
+                + " (" + criterion.minimumEmeralds() + "-" + criterion.maximumEmeralds() + " emeralds)";
     }
 
     private static String fingerprint(MerchantMenu menu) {
