@@ -1,0 +1,72 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def targetMinecraft = providers.gradleProperty("target_minecraft").getOrElse(minecraft_version)
+def targetFabricApi = providers.gradleProperty("target_fabric_api").getOrElse(fabric_api_version)
+def minecraftConstraint = providers.gradleProperty("minecraft_constraint").getOrElse("~${targetMinecraft}")
+def compatibilityLine = providers.gradleProperty("compatibility_line").getOrElse("mc26_2")
+
+version = project.mod_version
+group = "de.tradecyclefinder"
+
+repositories {
+	maven {
+		name = "Fabric"
+		url = "https://maven.fabricmc.net/"
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"tradecycle_finder" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+sourceSets.client.java.setSrcDirs(["src/compat/${compatibilityLine}/java"])
+
+dependencies {
+	minecraft "com.mojang:minecraft:${targetMinecraft}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${targetFabricApi}"
+	clientImplementation "net.fabricmc.fabric-api:fabric-api:${targetFabricApi}"
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_constraint", minecraftConstraint
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version,
+				"minecraft_constraint": minecraftConstraint,
+				"java_version": 25
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_${projectName}" }
+	}
+}
+
+tasks.named("jar") {
+	archiveFileName = "tradecycle-finder-${project.version}-mc${targetMinecraft}.jar"
+}

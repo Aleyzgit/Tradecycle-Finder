@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "tradecycle_finder",
+	"version": "${version}",
+	"name": "TradeCycle Finder",
+	"description": "Findet automatisch den gewählten Librarian-Buchhandel über das serverseitige TradeCycle-Plugin.",
+	"authors": [
+		"Codex"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"de.tradecyclefinder.TradeCycleFinderClient"
+		]
+	},
+	"mixins": [
+		"tradecycle_finder.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "${minecraft_constraint}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	}
+}
