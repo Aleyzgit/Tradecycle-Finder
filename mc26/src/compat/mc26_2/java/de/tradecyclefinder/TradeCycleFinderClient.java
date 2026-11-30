@@ -1,5 +1,6 @@
 package de.tradecyclefinder;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.trading.MerchantOffer;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 import java.util.Locale;
@@ -101,14 +101,15 @@ public final class TradeCycleFinderClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.tradecycle_finder.toggle", GLFW.GLFW_KEY_R, CATEGORY
-        ));
-        configKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.tradecycle_finder.config", GLFW.GLFW_KEY_F8, CATEGORY
-        ));
+        toggleKey = registerKey("key.tradecycle_finder.toggle", "key.keyboard.r");
+        configKey = registerKey("key.tradecycle_finder.config", "key.keyboard.f8");
 
         ClientTickEvents.END_CLIENT_TICK.register(TradeCycleFinderClient::onClientTick);
+    }
+
+    private static KeyMapping registerKey(String name, String defaultKey) {
+        InputConstants.Key key = InputConstants.getKey(defaultKey);
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, key.getType(), key.getValue(), CATEGORY));
     }
 
     private static void onClientTick(Minecraft client) {
