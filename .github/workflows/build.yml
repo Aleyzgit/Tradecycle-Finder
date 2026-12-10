@@ -24,6 +24,8 @@ jobs:
       - name: build
         run: ./gradlew build
       - name: build Minecraft 26.3
+        run: ./gradlew -p mc26 build -Ptarget_minecraft=26.3 -Ptarget_fabric_api=0.166.2+26.3
+      - name: build Minecraft 26.4
         run: ./gradlew -p mc26 build
       - name: capture build artifacts
         uses: actions/upload-artifact@v7

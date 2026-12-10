@@ -5,7 +5,8 @@ plugins {
 def targetMinecraft = providers.gradleProperty("target_minecraft").getOrElse(minecraft_version)
 def targetFabricApi = providers.gradleProperty("target_fabric_api").getOrElse(fabric_api_version)
 def minecraftConstraint = providers.gradleProperty("minecraft_constraint").getOrElse("~${targetMinecraft}")
-def compatibilityLine = providers.gradleProperty("compatibility_line").getOrElse("mc26_2")
+def compatibilityLine = providers.gradleProperty("compatibility_line")
+        .getOrElse(targetMinecraft == '26.4' ? 'mc26_4' : 'mc26_2')
 
 version = project.mod_version
 group = "de.tradecyclefinder"
@@ -29,6 +30,9 @@ loom {
 }
 
 sourceSets.client.java.setSrcDirs(["src/compat/${compatibilityLine}/java"])
+if (compatibilityLine in ['mc26_2', 'mc26_4']) {
+	sourceSets.client.java.srcDir("src/compat/mc26_2_common/java")
+}
 
 dependencies {
 	minecraft "com.mojang:minecraft:${targetMinecraft}"

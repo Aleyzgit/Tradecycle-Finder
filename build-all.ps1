@@ -61,6 +61,13 @@ $targets26 = @(
         Line = 'mc26_2'
         Constraint = '~26.3'
         Output = "tradecycle-finder-$modVersion-mc26.3.jar"
+    },
+    @{
+        Minecraft = '26.4'
+        Api = '0.169.3+26.4'
+        Line = 'mc26_4'
+        Constraint = '~26.4'
+        Output = "tradecycle-finder-$modVersion-mc26.4.jar"
     }
 )
 
