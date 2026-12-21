@@ -69,11 +69,11 @@ Minecraft 26.2 moved villager trades to data-driven definitions. The vanilla enc
 - 26.1.x
 - 26.2
 - 26.3
-- 26.4
+- 26.4 and 26.4.1 (use the same 26.4 JAR)
 
-Use the JAR that exactly matches your Minecraft version. Minecraft 1.21–1.21.5 builds require Java 21; newer game versions use the Java version required by that Minecraft release.
+Choose the JAR using the supported game versions on its Modrinth listing. Minecraft 1.21–1.21.5 builds require Java 21; newer game versions use the Java version required by that Minecraft release.
 
-For Minecraft 26.4, the search was verified with the [TradeCycle 2.1.0 server plugin](https://modrinth.com/plugin/tradecycle/version/oYCeMLy6) on Paper 58 (alpha) and Purpur 2663 (experimental).
+The search was verified with the [TradeCycle 2.1.0 server plugin](https://modrinth.com/plugin/tradecycle/version/oYCeMLy6) on Paper 58 (alpha) and Purpur 2663 (experimental) for Minecraft 26.4, and on Paper 81 (alpha) and Purpur 2668 (experimental) for Minecraft 26.4.1.
 
 ## Building
 
