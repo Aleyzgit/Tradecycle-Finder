@@ -14,6 +14,7 @@ TradeCycle Finder is an unofficial client-side Fabric companion for the server-s
 - See the vanilla minimum and maximum emerald price for every enchantment at its maximum level.
 - See the exact vanilla price range for the enchantment level currently selected.
 - Configure the settings-screen and start/stop keybinds in Minecraft's Controls menu.
+- On Minecraft 26.2 and later, the settings screen shows fewer enchantments per page when space is limited. The price controls and Done button stay reachable.
 - Stop automatically and play a notification sound when a matching trade is found.
 - Start or stop the search at any time with a keybind.
 - Client-side only: this project does not include a server plugin.
