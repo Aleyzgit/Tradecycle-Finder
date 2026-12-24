@@ -33,6 +33,7 @@ loom {
 
 
 sourceSets.client.java.setSrcDirs(["src/compat/${compatibilityLine}/java"])
+sourceSets.client.java.srcDirs("src/compat/mc1_21_common/java", "shared/src/java")
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${targetMinecraft}"
