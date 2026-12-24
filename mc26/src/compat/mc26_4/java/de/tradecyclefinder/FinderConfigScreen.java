@@ -13,4 +13,9 @@ public final class FinderConfigScreen extends FinderConfigScreenBase {
         extractFinderContents(graphics);
         super.extractRenderState(graphics);
     }
+
+    @Override
+    protected void showScreen(Screen screen) {
+        minecraft.gui.setScreen(screen);
+    }
 }

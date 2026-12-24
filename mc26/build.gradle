@@ -30,6 +30,7 @@ loom {
 }
 
 sourceSets.client.java.setSrcDirs(["src/compat/${compatibilityLine}/java"])
+sourceSets.client.java.srcDirs("src/compat/mc26_common/java", "../shared/src/java")
 if (compatibilityLine in ['mc26_2', 'mc26_4']) {
 	sourceSets.client.java.srcDir("src/compat/mc26_2_common/java")
 }
