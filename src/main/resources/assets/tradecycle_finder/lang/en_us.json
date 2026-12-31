@@ -1,5 +1,10 @@
 {
   "key.category.tradecycle_finder.main": "TradeCycle Finder",
   "key.tradecycle_finder.toggle": "Start/stop search",
-  "key.tradecycle_finder.config": "Open book selection"
+  "key.tradecycle_finder.config": "Open book selection",
+  "tradecycle_finder.price.minimum": "Minimum emerald price",
+  "tradecycle_finder.price.maximum": "Maximum emerald price",
+  "tradecycle_finder.price.invalid_minimum": "Minimum must be 1–64 emeralds.",
+  "tradecycle_finder.price.invalid_maximum": "Maximum must be 1–64 emeralds.",
+  "tradecycle_finder.price.reversed": "Minimum cannot exceed maximum."
 }

@@ -14,12 +14,11 @@ import java.util.stream.Collectors;
 public final class FinderConfigScreen extends Screen {
     private final Screen parent;
     private EditBox searchBox;
-    private EditBox minimumPriceBox;
-    private EditBox maximumPriceBox;
     private String searchQuery = "";
     private String editorKey = "";
-    private int minimumPrice = 1;
-    private int maximumPrice = 64;
+    private String minimumPrice = "1";
+    private String maximumPrice = "64";
+    private Component priceError;
     private int page;
 
     public FinderConfigScreen(Screen parent) {
@@ -107,15 +106,28 @@ public final class FinderConfigScreen extends Screen {
             addRenderableWidget(levelButton);
         }
 
-        minimumPriceBox = priceBox(layout, -70, minimumPrice, value -> minimumPrice = value);
-        maximumPriceBox = priceBox(layout, -15, maximumPrice, value -> maximumPrice = value);
+        EditBox minimumBox = priceBox(layout, -70, minimumPrice, "tradecycle_finder.price.minimum");
+        EditBox maximumBox = priceBox(layout, -15, maximumPrice, "tradecycle_finder.price.maximum");
 
-        addRenderableWidget(Button.builder(Component.literal("Save"), button -> {
+        Button save = Button.builder(Component.literal("Save"), button -> {
+            if (!button.active) return;
+            FinderPriceRange range = FinderPriceRange.parse(minimumPrice, maximumPrice);
             TradeSearchSettings.addOrUpdate(TradeCycleFinderClient.selectedTarget().id(),
-                    TradeCycleFinderClient.targetLevel(), minimumPrice, maximumPrice);
-            syncEditor();
+                    TradeCycleFinderClient.targetLevel(), range.minimum(), range.maximum());
+            editorKey = "";
             rebuildWidgets();
-        }).bounds(layout.x(40), controlsY + 78, layout.span(40, 90), 20).build());
+        }).bounds(layout.x(40), controlsY + 78, layout.span(40, 90), 20).build();
+        addRenderableWidget(save);
+        minimumBox.setResponder(value -> {
+            minimumPrice = value;
+            updatePriceValidation(save);
+        });
+        maximumBox.setResponder(value -> {
+            maximumPrice = value;
+            updatePriceValidation(save);
+        });
+        updatePriceValidation(save);
+
         addRenderableWidget(Button.builder(Component.literal("Remove"), button -> {
             TradeSearchSettings.remove(TradeCycleFinderClient.selectedTarget().id(),
                     TradeCycleFinderClient.targetLevel());
@@ -137,18 +149,17 @@ public final class FinderConfigScreen extends Screen {
                 .bounds(layout.x(115), controlsY + 104, layout.span(115, 95), 20).build());
     }
 
-    private EditBox priceBox(FinderLayout layout, int offset, int initialValue, java.util.function.IntConsumer responder) {
+    private EditBox priceBox(FinderLayout layout, int offset, String input, String label) {
         EditBox box = new EditBox(font, layout.x(offset), layout.controlsY() + 78, layout.span(offset, 45), 20,
-                Component.literal("Emerald price"));
-        box.setValue(Integer.toString(initialValue));
-        box.setMaxLength(2);
-        box.setResponder(value -> {
-            if (!value.isBlank() && isValidPriceInput(value)) {
-                responder.accept(Integer.parseInt(value));
-            }
-        });
+                Component.translatable(label));
+        box.setValue(input);
         addRenderableWidget(box);
         return box;
+    }
+
+    private void updatePriceValidation(Button save) {
+        priceError = FinderPriceRange.parse(minimumPrice, maximumPrice).error();
+        save.active = priceError == null;
     }
 
     private void syncEditor() {
@@ -159,23 +170,13 @@ public final class FinderConfigScreen extends Screen {
         TradeSearchSettings.Criterion saved = TradeSearchSettings.find(
                 TradeCycleFinderClient.selectedTarget().id(), TradeCycleFinderClient.targetLevel());
         if (saved == null) {
-            minimumPrice = TradePriceGuide.minimum(TradeCycleFinderClient.selectedTarget().id(),
-                    TradeCycleFinderClient.targetLevel());
-            maximumPrice = TradePriceGuide.maximum(TradeCycleFinderClient.selectedTarget().id(),
-                    TradeCycleFinderClient.targetLevel());
+            minimumPrice = Integer.toString(TradePriceGuide.minimum(TradeCycleFinderClient.selectedTarget().id(),
+                    TradeCycleFinderClient.targetLevel()));
+            maximumPrice = Integer.toString(TradePriceGuide.maximum(TradeCycleFinderClient.selectedTarget().id(),
+                    TradeCycleFinderClient.targetLevel()));
         } else {
-            minimumPrice = saved.minimumEmeralds();
-            maximumPrice = saved.maximumEmeralds();
-        }
-    }
-
-    private static boolean isValidPriceInput(String value) {
-        if (value.isEmpty()) return true;
-        try {
-            int price = Integer.parseInt(value);
-            return price >= 1 && price <= 64;
-        } catch (NumberFormatException ignored) {
-            return false;
+            minimumPrice = Integer.toString(saved.minimumEmeralds());
+            maximumPrice = Integer.toString(saved.maximumEmeralds());
         }
     }
 
@@ -208,6 +209,9 @@ public final class FinderConfigScreen extends Screen {
                 center, controlsY + 24, 0xFFA0A0A0);
         graphics.drawCenteredString(font, Component.literal("Selected: ").append(selected.displayName())
                         .append(Component.literal(" - choose a level")), center, controlsY + 34, 0xFFFFE082);
+        if (priceError != null) {
+            graphics.drawCenteredString(font, priceError, center, controlsY + 68, 0xFFFF9999);
+        }
         graphics.drawCenteredString(font, Component.literal("Inclusive range:"), layout.x(-150), controlsY + 84, 0xFFFFE082);
         graphics.drawCenteredString(font, Component.literal("-"), layout.x(-20), controlsY + 84, 0xFFA0A0A0);
         String summary = targetSummary();
