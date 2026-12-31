@@ -1,5 +1,10 @@
 {
   "key.category.tradecycle_finder.main": "TradeCycle Finder",
   "key.tradecycle_finder.toggle": "Start/stop search",
-  "key.tradecycle_finder.config": "Open book selection"
+  "key.tradecycle_finder.config": "Open book selection",
+  "tradecycle_finder.price.minimum": "Mindestpreis in Smaragden",
+  "tradecycle_finder.price.maximum": "Höchstpreis in Smaragden",
+  "tradecycle_finder.price.invalid_minimum": "Mindestpreis: 1–64 Smaragde.",
+  "tradecycle_finder.price.invalid_maximum": "Höchstpreis: 1–64 Smaragde.",
+  "tradecycle_finder.price.reversed": "Mindestpreis liegt über dem Höchstpreis."
 }
